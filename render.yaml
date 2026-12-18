@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: shadowtrace
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -c gunicorn.conf.py app:app
+    envVars:
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_SECRET_KEY
+        sync: false
+      - key: ADMIN_PREFIX
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: SESSION_COOKIE_SECURE
+        value: "1"

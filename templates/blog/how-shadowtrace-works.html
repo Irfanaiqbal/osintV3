@@ -1,0 +1,31 @@
+{% extends "blog/_base.html" %}
+{% block content %}
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/blogs">Blog</a> / How SHADOWTRACE Works</div>
+<h1 class="blog-title">How SHADOWTRACE Works: Passive OSINT Under the Hood</h1>
+<div class="blog-meta"><span><i class="fas fa-calendar"></i> Updated 2026</span><span><i class="fas fa-clock"></i> 5 min read</span></div>
+
+<div class="blog-body">
+<p>SHADOWTRACE has four modes. Each one only asks questions that public sources will answer, and each one reports <strong>what it found</strong>, not a wall of raw output.</p>
+
+<h2>Email</h2>
+<p>The email mode uses <a href="https://github.com/kaifcodec/user-scanner" rel="noopener">user-scanner</a> to check whether an address is registered on dozens of services, by talking to the same sign-up and recovery endpoints a normal visitor would. Only confirmed registrations are shown, together with any public detail the service exposes, such as a profile name.</p>
+
+<h2>Username</h2>
+<p>A username is requested from dozens of public profile URLs in parallel. A page only counts as a hit if it returns a real profile, so redirects to a home page and soft &ldquo;not found&rdquo; pages are discarded. Platforms that answer every name the same way are listed as manual links instead of guesses.</p>
+
+<h2>Domain</h2>
+<p>Domain mode combines WHOIS registration data, DNS records (A, AAAA, MX, NS, TXT, CAA), the resolved IP with reverse DNS, a web server fingerprint, and the TLS certificate. Domains that resolve to private or reserved addresses are never probed.</p>
+
+<h2>Phone</h2>
+<p>The number must include its country code (for example +91). SHADOWTRACE parses it for region, carrier and line type, then uses <a href="https://github.com/kaifcodec/phonsint" rel="noopener">phonsint</a> to see which platforms already have an account on that number. Phonsint uses silent, pre-login discovery endpoints, so the owner is not sent an SMS. For each match you see the platform and whatever it exposes publicly, such as a display name or a partially masked email.</p>
+
+<h2>What is never stored</h2>
+<p>Results are streamed to your browser and are not saved as reports. Only basic scan metadata is logged for abuse prevention.</p>
+
+<div class="blog-cta">
+  <strong>Try it yourself</strong>
+  <p>Run a free passive scan on an email, username, domain or phone number.</p>
+  <a class="btn" href="/">Open the Scanner</a>
+</div>
+</div>
+{% endblock %}

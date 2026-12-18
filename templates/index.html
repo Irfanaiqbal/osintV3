@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SHADOWTRACE · Free OSINT Reconnaissance Tool | Email, Username & Domain Lookup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <meta name="description" content="SHADOWTRACE is a free passive OSINT reconnaissance platform — scan emails, usernames, domains and phone numbers to see which sites know them. No signup, browser-based OSINT tool.">
+  <meta name="keywords" content="OSINT tool, OSINT reconnaissance, email OSINT, username lookup, digital footprint, open source intelligence, domain lookup, IP lookup, free OSINT tool">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://shadowtrace.tech/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SHADOWTRACE · Free OSINT Reconnaissance Tool">
+  <meta property="og:description" content="Passive OSINT reconnaissance platform for digital footprint analysis — email, username, domain and phone number intelligence.">
+  <meta property="og:url" content="https://shadowtrace.tech/">
+  <meta property="og:site_name" content="SHADOWTRACE">
+  <meta property="og:image" content="https://shadowtrace.tech/static/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SHADOWTRACE · Free OSINT Reconnaissance Tool">
+  <meta name="twitter:description" content="Passive OSINT reconnaissance platform for digital footprint analysis.">
+  <meta name="twitter:image" content="https://shadowtrace.tech/static/img/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='phone-breach-1') }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SHADOWTRACE",
+    "url": "https://shadowtrace.tech/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any (Web-based)",
+    "description": "Passive OSINT reconnaissance platform for digital footprint analysis — email, username, domain and phone number intelligence.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script src="https://5gvci.com/act/files/tag.min.js?z=11782907" data-cfasync="false" async></script>
+  <script>(function(s){s.dataset.zone='11782864',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <a class="logo" href="/">
+        <span class="logo-text">Shadow<span>Trace</span></span>
+      </a>
+      <nav class="hnav" aria-label="Main navigation">
+        <a href="#scanner" class="nbtn">Scanner</a>
+        <a href="/blogs" class="nbtn"><i class="fas fa-book-open"></i> Blog</a>
+        <a href="mailto:shadowtrace5@proton.me" class="nbtn"><i class="fas fa-envelope"></i> Contact</a>
+        <button type="button" class="nbtn donate" onclick="openM('donate')"><i class="fas fa-heart"></i> Support</button>
+      </nav>
+      <button type="button" class="hburger" onclick="toggleMob()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob()"></div>
+<div class="mob-panel" id="mobPanel">
+  <div class="mob-hd"><h3>Menu</h3><button type="button" class="mob-x" onclick="closeMob()" aria-label="Close menu">&times;</button></div>
+  <a href="#scanner" class="mob-item" onclick="closeMob()">Scanner</a>
+  <a href="/blogs" class="mob-item"><i class="fas fa-book-open"></i> Blog</a>
+  <a href="mailto:shadowtrace5@proton.me" class="mob-item"><i class="fas fa-envelope"></i> Contact</a>
+  <button type="button" class="mob-item" onclick="openM('donate');closeMob()"><i class="fas fa-heart"></i> Support</button>
+  <button type="button" class="mob-item" onclick="openM('privacy');closeMob()"><i class="fas fa-shield-halved"></i> Privacy</button>
+  <button type="button" class="mob-item" onclick="openM('guide');closeMob()"><i class="fas fa-circle-question"></i> Guide</button>
+</div>
+
+<main class="workspace">
+  <div class="wrap">
+
+    {% if notices %}
+    <div class="notice-stack">
+      {% for n in notices %}
+      <div class="notice-item" style="--nc:{{ n.hex }};--nbg:{{ n.bg }}">
+        <button type="button" class="notice-close" onclick="this.parentElement.remove()" title="Dismiss" aria-label="Dismiss notice"><i class="fas fa-times"></i></button>
+        <div class="notice-head"><i class="fas fa-thumbtack"></i> {{ n.heading }}</div>
+        <div class="notice-body">{{ n.content }}{% if n.link_url %} — <a href="{{ n.link_url }}" target="_blank" rel="noopener noreferrer">Learn more <i class="fas fa-arrow-right"></i></a>{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="hero">
+      <div class="hero-copy">
+      <div class="hero-eye"><span class="dot"></span> Passive recon &middot; no signup</div>
+      <h1>See what’s out there.</h1>
+      <p>Explore your digital footprint with a simple, focused search.</p>
+      </div>
+      
+    </section>
+
+    <section class="scanner" id="scanner">
+      <div class="scanner-heading"><div><h2>Start an investigation</h2></div><span class="scanner-note">Select a search type</span></div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-mode="email"><i class="fas fa-envelope"></i> Email</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-mode="username"><i class="fas fa-at"></i> Username</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-mode="domain"><i class="fas fa-globe"></i> Domain</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-mode="phone"><i class="fas fa-phone"></i> Phone</button>
+      </div>
+
+      <div class="irow">
+        <label class="ibox">
+          <i class="fas fa-envelope" id="iicon"></i>
+          <input id="target" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" aria-label="Scan target">
+        </label>
+        <button type="button" id="runBtn" class="ibtn"><span id="runLbl">Scan</span> <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="hint" id="hint"><i class="fas fa-circle-info"></i><span id="hintTxt"></span></div>
+      <label id="phoneConsentRow" class="phone-consent" hidden>
+        <input type="checkbox" id="phoneConsent">
+        <span>I own this number or have permission to check it. I agree to send it to LeakCheck for a breach exposure check.</span>
+      </label>
+      <div class="msg msg-err" id="errMsg" role="alert"></div>
+
+      <div class="toolbar">
+        <div class="disc"><i class="fas fa-shield-halved"></i> Public data only &middot; use responsibly</div>
+        <button type="button" class="link-btn" onclick="openM('guide')"><i class="fas fa-circle-question"></i> How it works</button>
+      </div>
+    </section>
+
+    <div class="hist-panel" id="histPanel">
+      <span class="hist-title">Recent</span>
+      <div class="hist-list" id="histList"></div>
+      <button type="button" class="hist-clear" onclick="clearHistory()">Clear</button>
+    </div>
+
+    <div class="queue-card" id="queueCard">
+      <h3>You’re in line</h3>
+      <div class="queue-pos" id="queuePos">1</div>
+      <p>The scan starts automatically when a slot frees up.</p>
+    </div>
+
+    <div class="prog" id="prog">
+      <div class="prog-row"><span><b id="progLabel">Starting</b></span><span class="t" id="progTime">0s</span></div>
+      <div class="prog-track" id="progTrack"><div class="prog-fill" id="progFill"></div></div>
+      <div class="scan-visual" aria-hidden="true"><span></span><span></span><span></span><b></b></div><p class="scan-caption">Collecting and organizing responses from sources.</p>
+    </div>
+
+    <section class="results" id="results" aria-label="Scan results">
+      <div class="res-head">
+        <div class="res-count">
+          <div class="res-num" id="resNum">0</div>
+          <div class="res-label" id="resLabel"></div>
+        </div>
+        <div class="res-actions">
+          <button type="button" class="btn2" id="copyBtn" onclick="copyList()" disabled><i class="fas fa-copy"></i> Copy list</button>
+          <button type="button" class="btn2" id="exportBtn" onclick="exportResults()" disabled><i class="fas fa-download"></i> Export JSON</button>
+        </div>
+      </div>
+      <div class="res-meta" id="resMeta"></div>
+      <div class="res-warn" id="resWarn"></div>
+      <div class="filter-row" id="filterRow">
+        <input class="filter-input" id="filterInput" placeholder="Filter results…" oninput="filterResults()" aria-label="Filter results">
+      </div>
+      <div id="groups"></div>
+      <section class="breach-resource" id="breachResource" hidden aria-live="polite">
+        <div class="breach-head"><div><h3 id="breachTitle">Breach exposure</h3><p id="breachSummary"></p></div><a class="breach-source" id="breachSource" href="https://xposedornot.com/" target="_blank" rel="noopener noreferrer">XposedOrNot</a></div>
+        <div class="breach-exposure" id="breachExposure" hidden>
+          <div class="breach-stats">
+            <div><strong id="breachRecordCount">0</strong><span>Matching records</span></div>
+            <div><strong id="breachSourceCount">0</strong><span>Listed breach sources</span></div>
+          </div>
+          <h4>What data may have been exposed?</h4>
+          <div id="breachFields" class="breach-fields"></div>
+          <p class="breach-note">These categories are combined across all matches. LeakCheck does not say which data was exposed by each individual platform.</p>
+          <p class="breach-note">Website links use the domains listed in breach source names. Verify the destination before signing in.</p>
+          <p class="breach-advice"><i class="fas fa-shield-halved" aria-hidden="true"></i> Use unique passwords, enable two-step verification and be cautious of unexpected calls or messages. Never share OTPs.</p>
+        </div>
+        <div class="breach-table-wrap" id="breachTableWrap" hidden>
+          <table class="breach-table"><thead><tr><th>Platform</th><th class="email-breach-only">Domain</th><th>Breach date</th><th class="email-breach-only">Exposed data</th></tr></thead><tbody id="breachRows"></tbody></table>
+        </div>
+        <div class="breach-nav" id="breachNav" hidden><button class="btn2" id="breachPrev" type="button"><i class="fas fa-arrow-left"></i> Previous</button><span id="breachPage"></span><button class="btn2" id="breachNext" type="button">Next <i class="fas fa-arrow-right"></i></button></div>
+      </section>
+    </section>
+
+    <section class="empty show" id="emptyState">
+      <h3 id="emptyTitle">How it works</h3>
+      <p id="emptyText">Three steps, usually under a minute.</p>
+      <div class="steps" id="steps">
+        <div class="step"><div class="n">01</div><h4>Pick a mode</h4><p>Email, username, domain or phone. Phone numbers need the country code, like +91.</p></div>
+        <div class="step"><div class="n">02</div><h4>We ask public sources</h4><p>Sign-up and recovery endpoints, profile pages, WHOIS and DNS. Nothing is sent to the target.</p></div>
+        <div class="step"><div class="n">03</div><h4>You get only the hits</h4><p>Found sites with the public detail they show, such as a username or masked email, and a total count.</p></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div class="fcopy">&copy; 2026 SHADOWTRACE &middot; OSINT PLATFORM</div>
+      <div class="flinks">
+        <a href="/blogs">Blog</a>
+        <button type="button" onclick="openM('privacy')">Privacy</button>
+        <button type="button" onclick="openM('guide')">Guide</button>
+        <button type="button" onclick="openM('donate')">Support</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><i class="fas fa-check-circle"></i><span id="toastMsg">Copied</span></div>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-bg" id="modal-privacy">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-hd"><h2 id="privacyTitle">PRIVACY POLICY</h2><button type="button" class="modal-x" onclick="closeM('privacy')" aria-label="Close privacy policy">&times;</button></div>
+    <div class="modal-body">
+      <div class="msec"><h3>Data Handling</h3><p>This platform performs passive reconnaissance using public APIs and open-source data. Scan targets are processed server-side and results are streamed directly to your browser.</p></div>
+      <div class="msec"><h3>Third-Party Sources</h3><p>We query public sources including WHOIS registries, DNS servers, social platform endpoints, and phone carrier databases. Phone breach checks send the international phone number to LeakCheck and return only exposure metadata. Queries are transmitted to relevant external sources to perform searches. The server maintains scan logs.</p></div>
+      <div class="msec"><h3>Responsible Use</h3><p>This tool is intended for legitimate security research, digital footprint awareness, and OSINT education only. Always obtain proper authorisation before scanning any target you do not own or have explicit permission to scan.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE MODAL -->
+<div class="modal-bg" id="modal-guide">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-hd"><h2 id="guideTitle">USAGE GUIDE</h2><button type="button" class="modal-x" onclick="closeM('guide')" aria-label="Close usage guide">&times;</button></div>
+    <div class="modal-body">
+      <div class="msec"><h3>Email</h3><p>Checks which services have an account registered to the address. Only confirmed hits are shown, with any public detail the service exposes, plus a count.</p></div>
+      <div class="msec"><h3>Username</h3><p>Checks 30+ platforms in parallel and keeps only real profiles. Sites that cannot be verified automatically are offered as manual links.</p></div>
+      <div class="msec"><h3>Domain</h3><p>Performs WHOIS lookup, DNS enumeration (A, AAAA, MX, NS, TXT, CAA), IP resolution, web server fingerprinting, and TLS certificate inspection.</p></div>
+      <div class="msec"><h3>Phone</h3><p>The country code is required (e.g. +91). Shows carrier, region and line type, then lists platforms that have an account on the number, with the public name or partially masked email they expose. LeakCheck also reports matching breach records, listed sources, dates and combined data categories, not the leaked values.</p></div>
+      <div class="msec"><h3>Keyboard Shortcuts</h3>
+        <ul>
+          <li><strong>Enter</strong> — Start scan</li>
+          <li><strong>Alt + 1 to 4</strong> — Switch scan mode</li>
+          <li><strong>Ctrl + K</strong> — Focus input</li>
+          <li><strong>Escape</strong> — Clear / close</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DONATE MODAL -->
+<div class="modal-bg" id="modal-donate">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal-hd"><h2 id="donateTitle">SUPPORT THE PROJECT</h2><button type="button" class="modal-x" onclick="closeM('donate')" aria-label="Close support dialog">&times;</button></div>
+    <div class="modal-body">
+      <p style="color:var(--fg2);font-size:14px;margin-bottom:4px">Help keep this service running and free. Every contribution is genuinely appreciated.</p>
+      <div class="crypto-grid">
+        <div class="ccard">
+          <div class="ccard-icon btc"><i class="fab fa-bitcoin"></i></div>
+          <h3 class="btc">Bitcoin</h3>
+          <div class="wallet" id="btcAddr">bc1qzpsqrjp5kuax6n6q0uuatkmeacc82rp8sfur7l</div>
+          <button type="button" class="cbtn" onclick="copyWallet('btcAddr','btcOk')"><i class="fas fa-copy"></i> COPY</button>
+          <div class="copied" id="btcOk">✓ Copied!</div>
+        </div>
+        <div class="ccard">
+          <div class="ccard-icon eth"><i class="fab fa-ethereum"></i></div>
+          <h3 class="eth">Ethereum</h3>
+          <div class="wallet" id="ethAddr">0x70e93cab6cc9a7c6c7f68662bfd2ca160d3afa3d</div>
+          <button type="button" class="cbtn" onclick="copyWallet('ethAddr','ethOk')"><i class="fas fa-copy"></i> COPY</button>
+          <div class="copied" id="ethOk">✓ Copied!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js', v='phone-breach-1') }}"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+flask
+requests
+python-whois
+dnspython
+user-scanner
+phonsint
+phonenumbers
+gunicorn
